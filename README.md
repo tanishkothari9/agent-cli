@@ -2,6 +2,10 @@
 
 A conversational CLI agent that clones the **Scaler Academy website** by reasoning through the task step-by-step and generating a fully working HTML/CSS/JS file. Powered by Llama 3.3 (via Groq) with automatic model fallback.
 
+## Demo
+
+▶️ [Watch the demo on YouTube](https://youtu.be/nd5oLjvnkGY)
+
 ## How It Works
 
 The agent follows a strict reasoning loop for every instruction:
