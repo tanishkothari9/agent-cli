@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scaler | Become the Professional Built for the Next Decade in AI</title>
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #004CE5;
+            --dark-navy: #011845;
+            --text-main: #242424;
+            --text-muted: #6b7280;
+            --bg-light: #ffffff;
+            --bg-gray: #FAFAFA;
+            --border-color: #E4E4E4;
+            --hover-blue: #0036a1;
+            --gradient-text: linear-gradient(90deg, #004CE5 0%, #00E5FF 100%);
+            --success-green: #10b981;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 60px;
+        }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Clash Grotesk', sans-serif; }
+        
+        /* Utility */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+        .section-padding { padding: 6rem 0; }
+        .text-center { text-align: center; }
+
+        /* Buttons */
+        .btn {
+            padding: 0.8rem 1.8rem; border-radius: 0; font-weight: 600; font-size: 0.85rem;
+            text-transform: uppercase; letter-spacing: 1px; cursor: pointer; text-decoration: none;
+            transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .btn-outline { background: transparent; color: var(--text-main); border: 1px solid var(--border-color); }
+        .btn-outline:hover { border-color: var(--primary-blue); color: var(--primary-blue); }
+        .btn-primary { background: var(--primary-blue); color: white; border: 1px solid var(--primary-blue); }
+        .btn-primary:hover { background: var(--hover-blue); border-color: var(--hover-blue); }
+
+        /* Navbar */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 5%;
+            background: rgba(255, 255, 255, 0.98); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--border-color);
+        }
+        .logo img { height: 32px; display: block; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 500; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary-blue); }
+        .nav-buttons { display: flex; gap: 1rem; align-items: center; }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 5% 4rem; display: flex; flex-direction: column; align-items: center; text-align: center;
+            background: radial-gradient(circle at center, rgba(0, 76, 229, 0.05) 0%, transparent 60%), linear-gradient(rgba(228, 228, 228, 0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(228, 228, 228, 0.2) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px; min-height: 80vh; position: relative;
+        }
+        .hero h1 { font-size: 5.5rem; font-weight: 500; margin-bottom: 1.5rem; color: var(--dark-navy); max-width: 1000px; line-height: 1.1; letter-spacing: -1px; }
+        .hero h1 span { background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero p { font-size: 1.25rem; color: var(--text-muted); max-width: 700px; margin-bottom: 3rem; line-height: 1.6; }
+        .hero-actions { display: flex; gap: 1.5rem; margin-bottom: 4rem; }
+        .hero-programs-scroller { display: flex; gap: 1.5rem; overflow-x: auto; padding-bottom: 1rem; max-width: 100%; margin-top: 2rem; scrollbar-width: none; }
+        .program-pill { background: white; border: 1px solid var(--border-color); padding: 0.6rem 1.2rem; border-radius: 2rem; white-space: nowrap; font-size: 0.9rem; font-weight: 500; }
+
+        /* Video Section */
+        .video-section { margin-top: -3rem; padding: 0 5% 4rem; max-width: 1200px; margin-left: auto; margin-right: auto; position: relative; z-index: 10; }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+        /* Banners */
+        .banner { background: #EBF3FF; padding: 1.5rem 5%; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(0, 76, 229, 0.1); border-bottom: 1px solid rgba(0, 76, 229, 0.1); }
+        .banner p { font-weight: 600; color: var(--dark-navy); font-size: 1.1rem; margin: 0; display: flex; align-items: center; gap: 1rem; }
+
+        /* Why Scaler (Dark Section) */
+        .why-scaler { background: #00236E; color: white; }
+        .why-scaler h2 { color: white; font-size: 3rem; font-weight: 500; margin-bottom: 3rem; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .feature-card { background: white; color: var(--text-main); padding: 2rem; border-radius: 0; text-align: left; border: 1px solid var(--border-color); }
+        .feature-icon-wrapper { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: var(--primary-blue); font-size: 1.5rem; margin-bottom: 1.5rem; }
+        .feature-card h4 { font-size: 1.3rem; font-weight: 600; margin-bottom: 1rem; color: var(--dark-navy); }
+        .feature-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+        .partner-marquee { margin-top: 4rem; overflow: hidden; white-space: nowrap; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; opacity: 0.8; }
+
+        /* Programs Detailed */
+        .programs-detailed { background: var(--bg-gray); }
+        .programs-detailed h2 { font-size: 3rem; color: var(--dark-navy); margin-bottom: 1rem; font-weight: 500; }
+        .program-tabs-container { display: grid; grid-template-columns: 300px 1fr; gap: 2rem; margin-top: 3rem; }
+        .program-sidebar { display: flex; flex-direction: column; gap: 0.5rem; }
+        .prog-tab { padding: 1.5rem; background: white; border: 1px solid var(--border-color); font-weight: 500; cursor: pointer; text-align: left; transition: all 0.3s; }
+        .prog-tab.active { border-left: 4px solid var(--primary-blue); background: var(--bg-gray); color: var(--dark-navy); font-weight: 700; }
+        .program-content { background: #011A53; padding: 3rem; color: white; border-radius: 8px; }
+        .program-content h3 { font-size: 2.5rem; font-weight: 500; margin-bottom: 1rem; }
+        .program-stats { display: flex; gap: 2rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 2rem; }
+        .program-list { list-style: none; margin-bottom: 3rem; }
+        .program-list li { display: flex; gap: 1rem; margin-bottom: 1rem; font-size: 1rem; color: rgba(255,255,255,0.8); }
+        .program-list li strong { color: white; }
+
+        /* Stories Section */
+        .stories h2 { font-size: 3rem; font-weight: 500; color: var(--dark-navy); text-align: center; margin-bottom: 4rem; }
+        .story-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .story-card { background: white; border: 1px solid var(--border-color); padding: 2rem; position: relative; }
+        .story-hike { color: var(--success-green); font-family: 'Clash Grotesk', sans-serif; font-size: 2.5rem; font-weight: 600; margin-bottom: 1rem; }
+        .story-video { background: #111; height: 180px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; color: white; position: relative; }
+        .story-video i { font-size: 3rem; opacity: 0.8; }
+
+        /* Instructors Marquee */
+        .instructors { background: white; overflow: hidden; padding-bottom: 4rem; }
+        .instructors h2 { font-size: 3rem; color: var(--dark-navy); font-weight: 500; margin-bottom: 1rem; }
+        .marquee-container { display: flex; gap: 2rem; animation: scroll 30s linear infinite; margin-top: 3rem; }
+        .instructor-card { width: 250px; flex-shrink: 0; background: var(--bg-gray); padding: 1.5rem; border: 1px solid var(--border-color); text-align: center; }
+        .instructor-img { width: 80px; height: 80px; background: #ddd; border-radius: 50%; margin: 0 auto 1rem; }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-1000px); } }
+
+        /* Podcast Section */
+        .podcast { background: var(--bg-gray); }
+        .podcast h2 { font-size: 3rem; font-weight: 500; color: var(--dark-navy); margin-bottom: 1rem; }
+        .podcast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .pod-card { background: white; border: 1px solid var(--border-color); }
+        .pod-img { background: #333; height: 200px; display: flex; align-items: center; justify-content: center; color: white; }
+        .pod-content { padding: 1.5rem; }
+        .pod-content h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--dark-navy); }
+
+        /* How Scaler Works */
+        .how-it-works h2 { font-size: 3rem; color: var(--dark-navy); margin-bottom: 3rem; }
+        .step-card { border: 1px solid var(--border-color); padding: 2rem; margin-bottom: 1.5rem; display: flex; gap: 2rem; background: white; }
+        .step-num { font-size: 2rem; color: var(--primary-blue); font-weight: 700; }
+        .step-content h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+        /* Footer */
+        footer { background: var(--bg-gray); padding: 4rem 5% 2rem; border-top: 1px solid var(--border-color); margin-bottom: 50px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; max-width: 1200px; margin: 0 auto 3rem; }
+        .footer-col h5 { font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--dark-navy); font-weight: 700; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.8rem; }
+        .footer-col ul a { color: var(--text-muted); text-decoration: none; transition: color 0.3s; font-size: 0.95rem; }
+        .footer-col ul a:hover { color: var(--primary-blue); }
+
+        /* Sticky Footer */
+        .sticky-footer { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--dark-navy); color: white; padding: 1rem 5%; display: flex; justify-content: center; align-items: center; z-index: 1000; font-size: 0.95rem; gap: 1rem; }
+        .sticky-footer a { color: #00E5FF; text-decoration: none; font-weight: 600; }
+
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3.5rem; }
+            .program-tabs-container { grid-template-columns: 1fr; }
+            .step-card { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <img src="https://www.scaler.com/storyblok-assets/f/290352327034910/190x40/762eb27df8/scaler-logo.svg" alt="Scaler Logo">
+        </a>
+        <div class="nav-links">
+            <a href="#why">Why Scaler</a>
+            <a href="#programs">Program</a>
+            <a href="#stories">Stories</a>
+            <a href="#instructors">People Behind Scaler</a>
+            <a href="#podcast">Podcast</a>
+        </div>
+        <div class="nav-buttons">
+            <a href="#" class="btn btn-outline">Login</a>
+            <a href="#" class="btn btn-primary">Placement Report</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Become the Professional Built for the <span>Next Decade in AI.</span></h1>
+        <p>The investment that compounds. Strong technical foundations, AI integrated at every stage, and a curriculum that evolves as the market does.</p>
+        
+        <div class="hero-actions">
+            <a href="#" class="btn btn-primary">Request A Callback</a>
+            <a href="#" class="btn btn-outline">Book Free Live Class</a>
+        </div>
+
+        <div class="hero-programs-scroller">
+            <div class="program-pill">Modern Software & AI Engineering</div>
+            <div class="program-pill">Data Science and ML with AI</div>
+            <div class="program-pill">DevOps, Cloud & AI Platform</div>
+            <div class="program-pill">Advanced AIML with Agentic AI</div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/SskjXcsbQLg?autoplay=0&mute=0&controls=1" title="YouTube video player" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <!-- Info Banner -->
+    <div class="banner">
+        <p><i class="fa-solid fa-bolt" style="color: var(--primary-blue);"></i> Check how AI-Ready is your profile</p>
+        <a href="#" class="btn btn-primary">Unlock Your Score Now</a>
+    </div>
+
+    <!-- Why Scaler Section -->
+    <section id="why" class="why-scaler section-padding">
+        <div class="container">
+            <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 1rem;">Why Scaler</p>
+            <h2>Built Different, Designed to Last</h2>
+            <p style="margin-bottom: 3rem; font-size: 1.1rem;">Four things no other program gives you</p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper"><i class="fa-solid fa-microchip"></i></div>
+                    <h4>AI-Integrated Curriculum</h4>
+                    <p>Every phase is structured around how the best technical teams work today, with AI embedded in how problems are framed, built, and shipped.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h4>AI Powered Platform</h4>
+                    <p>AI-assisted coding woven into every lab, assignment, and DSA problem with a 24x7 AI Companion that hints and critiques.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper"><i class="fa-solid fa-infinity"></i></div>
+                    <h4>Lifelong Learning Access</h4>
+                    <p>The curriculum moves as the market does. When the industry shifts, your knowledge shifts with it at no extra cost.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper"><i class="fa-solid fa-layer-group"></i></div>
+                    <h4>Strong Foundations</h4>
+                    <p>DSA. System design. Engineering judgment. AI makes those fundamentals hit harder not the other way around.</p>
+                </div>
+            </div>
+
+            <div class="partner-marquee">
+                <p>AI-first curriculum built by 100+ engineers from top product companies worldwide.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Banner -->
+    <div class="banner" style="background: white;">
+        <p><i class="fa-solid fa-rocket" style="color: var(--primary-blue);"></i> Ready to join Scaler and take your first step towards success?</p>
+        <a href="#" class="btn btn-primary">DOWNLOAD BROCHURE</a>
+    </div>
+
+    <!-- Programs Detailed Section -->
+    <section id="programs" class="programs-detailed section-padding">
+        <div class="container">
+            <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 1rem; color: var(--text-muted);">Program</p>
+            <h2>Find the AI Path for your role</h2>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Instructors, mentors, and leaders from industry who shape what you learn and how you grow.</p>
+
+            <div class="program-tabs-container">
+                <div class="program-sidebar">
+                    <div class="prog-tab active">AI Software Engineer <i class="fa-solid fa-chevron-right" style="float: right;"></i></div>
+                    <div class="prog-tab">AI Data Scientist & ML</div>
+                    <div class="prog-tab">DevOps, Cloud & AI Platform</div>
+                    <div class="prog-tab">Advanced AI & ML</div>
+                </div>
+                <div class="program-content">
+                    <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; margin-bottom: 1rem; color: rgba(255,255,255,0.6);">For Engineers Building Apps & Systems</p>
+                    <h3>Modern Software & AI Engineering</h3>
+                    
+                    <div class="program-stats">
+                        <div>
+                            <span style="font-size: 2.5rem; font-weight: 600;">4.8+</span>
+                            <p style="color: rgba(255,255,255,0.6);">(25K+ Ratings)</p>
+                        </div>
+                        <div style="width: 1px; background: rgba(255,255,255,0.2);"></div>
+                        <div>
+                            <span style="font-size: 2.5rem; font-weight: 600;">12</span>
+                            <p style="color: rgba(255,255,255,0.6);">Months</p>
+                        </div>
+                    </div>
+
+                    <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; margin-bottom: 1.5rem; color: rgba(255,255,255,0.6);">What you'll build</p>
+                    <ul class="program-list">
+                        <li><span style="color: rgba(255,255,255,0.6);">01</span> <div><strong>Strong engineering fundamentals -</strong> DSA, system design, and backend architecture built to the depth product company interviews demand.</div></li>
+                        <li><span style="color: rgba(255,255,255,0.6);">02</span> <div><strong>AI woven into every lab -</strong> with a 24x7 AI Companion that hints, critiques your approach, and pair-programs alongside you.</div></li>
+                        <li><span style="color: rgba(255,255,255,0.6);">03</span> <div><strong>Specialisation in Generative AI -</strong> build, evaluate, and ship production AI systems as part of the programme.</div></li>
+                    </ul>
+
+                    <a href="#" class="btn btn-outline" style="color: white; border-color: white; width: 100%; margin-bottom: 1rem;">GO TO PROGRAM</a>
+                    <a href="#" class="btn btn-primary" style="width: 100%; background: white; color: var(--dark-navy);">DOWNLOAD BROCHURE</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stories Section -->
+    <section id="stories" class="stories section-padding">
+        <div class="container">
+            <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 1rem; color: var(--text-muted); text-align: center;">Stories</p>
+            <h2>Real AI-era career moves, not generic success stories.</h2>
+            
+            <div class="story-grid">
+                <div class="story-card">
+                    <div class="story-hike">126% Hike</div>
+                    <p style="font-weight: 600; color: var(--dark-navy); font-size: 1.2rem;">Shivam Prakash</p>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Computer Scientist, Adobe</p>
+                    <div style="background: var(--bg-gray); padding: 1rem; font-size: 0.9rem; border-left: 2px solid var(--border-color);">
+                        <p><strong>Before:</strong> Backend Engineer, Ericsson</p>
+                        <p><strong>Now:</strong> Computer Scientist, Adobe</p>
+                    </div>
+                </div>
+                
+                <div class="story-card">
+                    <div class="story-video"><i class="fa-solid fa-play"></i></div>
+                    <p style="font-weight: 600; color: var(--dark-navy); font-size: 1.2rem;">Rajesh Somasundaram</p>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">ML Ops Engineer, NinjaCart</p>
+                    <div style="background: var(--bg-gray); padding: 1rem; font-size: 0.9rem; border-left: 2px solid var(--border-color);">
+                        <p><strong>Before:</strong> Software Engineer, HERE Tech</p>
+                        <p><strong>Now:</strong> ML Ops Engineer, NinjaCart</p>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-hike">214% Hike</div>
+                    <p style="font-weight: 600; color: var(--dark-navy); font-size: 1.2rem;">Divyanshu Tanter</p>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">AI Researcher, Dassault Systems</p>
+                    <div style="background: var(--bg-gray); padding: 1rem; font-size: 0.9rem; border-left: 2px solid var(--border-color);">
+                        <p><strong>Before:</strong> Data Scientist, Wipro</p>
+                        <p><strong>Now:</strong> AI Researcher, Dassault</p>
+                    </div>
+                </div>
+                
+                <div class="story-card">
+                    <div class="story-video"><i class="fa-solid fa-play"></i></div>
+                    <p style="font-weight: 600; color: var(--dark-navy); font-size: 1.2rem;">Arun M V</p>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Applied Scientist, GoKwik</p>
+                    <div style="background: var(--bg-gray); padding: 1rem; font-size: 0.9rem; border-left: 2px solid var(--border-color);">
+                        <p><strong>Before:</strong> Data Analyst</p>
+                        <p><strong>Now:</strong> Applied Scientist, GoKwik</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructors Section -->
+    <section id="instructors" class="instructors section-padding">
+        <div class="container">
+            <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 1rem; color: var(--text-muted);">Instructors/Mentors</p>
+            <h2>The People Behind Scaler</h2>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Instructors, mentors, and leaders from industry who shape what you learn and how you grow.</p>
+        </div>
+        <div class="marquee-container">
+            <div class="instructor-card"><div class="instructor-img"></div><h4>Anshuman Singh</h4><p>Co-Founder, Scaler</p></div>
+            <div class="instructor-card"><div class="instructor-img"></div><h4>Abhimanyu Saxena</h4><p>Co-Founder, Scaler</p></div>
+            <div class="instructor-card"><div class="instructor-img"></div><h4>Kedar Namdas</h4><p>Ex-Google</p></div>
+            <div class="instructor-card"><div class="instructor-img"></div><h4>Pragy Agarwal</h4><p>Ex-Media.net</p></div>
+            <div class="instructor-card"><div class="instructor-img"></div><h4>Tarun Malhotra</h4><p>Ex-Microsoft</p></div>
+            <div class="instructor-card"><div class="instructor-img"></div><h4>Anshuman Singh</h4><p>Co-Founder, Scaler</p></div>
+            <div class="instructor-card"><div class="instructor-img"></div><h4>Abhimanyu Saxena</h4><p>Co-Founder, Scaler</p></div>
+        </div>
+    </section>
+
+    <!-- Podcast Section -->
+    <section id="podcast" class="podcast section-padding">
+        <div class="container">
+            <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 1rem; color: var(--text-muted);">Podcast</p>
+            <h2>Conversations with the people shaping AI</h2>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Founders, engineers, and researchers share what they are actually building, hiring for, and betting on</p>
+
+            <div class="podcast-grid">
+                <div class="pod-card">
+                    <div class="pod-img"><i class="fa-solid fa-play fa-2x"></i></div>
+                    <div class="pod-content">
+                        <h3>Coding Isn't Enough to Build Great Products</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">ft. Akhil Gupta (Founder Insights, NoBroker)</p>
+                    </div>
+                </div>
+                <div class="pod-card">
+                    <div class="pod-img"><i class="fa-solid fa-play fa-2x"></i></div>
+                    <div class="pod-content">
+                        <h3>The Engineer of 2026 Will Look Very Different</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">ft. Albert Strasheim (CTO @ Rippling)</p>
+                    </div>
+                </div>
+                <div class="pod-card">
+                    <div class="pod-img"><i class="fa-solid fa-play fa-2x"></i></div>
+                    <div class="pod-content">
+                        <h3>Building AI Products That Actually Work</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">ft. Gaurav Toshniwal (Founder @Sherlocks.ai)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How Scaler Works Section -->
+    <section class="how-it-works section-padding">
+        <div class="container">
+            <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 1rem; color: var(--text-muted);">How Scaler Works</p>
+            <h2>This isn't an AI content library. It's a system built around AI-era progress.</h2>
+            
+            <div class="step-card">
+                <div class="step-num">01</div>
+                <div class="step-content">
+                    <p style="text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">AI-First Structured Curriculum</p>
+                    <h3>Not retrofitted. Rebuilt.</h3>
+                    <p style="color: var(--text-muted);">Every module reflects how the best engineering and data teams work today with AI-assisted workflows, current interview standards, and the roles companies are hiring for now.</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">02</div>
+                <div class="step-content">
+                    <p style="text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">1:1 Mentor Support</p>
+                    <h3>The people who guide you are also building the industry</h3>
+                    <p style="color: var(--text-muted);">Your mentors are active industry professionals, currently employed, currently hiring, currently solving the same problems you will face. They review your work and unblock you in real time.</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">03</div>
+                <div class="step-content">
+                    <p style="text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">Evaluated Practice</p>
+                    <h3>You learn it. You use it. You get evaluated on it.</h3>
+                    <p style="color: var(--text-muted);">Projects land module by module, tied to real business cases and interview-ready builds. The distance between learning and application is zero.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <img src="https://www.scaler.com/storyblok-assets/f/290352327034910/190x40/762eb27df8/scaler-logo.svg" alt="Scaler Logo" style="height: 28px; margin-bottom: 1.5rem; filter: grayscale(100%); opacity: 0.7;">
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">InterviewBit Software Services Private Limited 5th Floor, Surya Park II 14, 3rd cross, Parappana Agrahar Electronic City Rd, Bengaluru, Karnataka 560100</p>
+            </div>
+            <div class="footer-col">
+                <h5>Explore Scaler</h5>
+                <ul>
+                    <li><a href="#">Software Engineering</a></li>
+                    <li><a href="#">Data Science & ML</a></li>
+                    <li><a href="#">DevOps & Cloud</a></li>
+                    <li><a href="#">Advanced AI & ML</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Resources</h5>
+                <ul>
+                    <li><a href="#">Alumni Reviews</a></li>
+                    <li><a href="#">Blogs</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Company</h5>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Become a Mentor</a></li>
+                    <li><a href="#">Hire From Us</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; color: var(--text-muted); padding-top: 2rem; border-top: 1px solid var(--border-color); font-size: 0.9rem;">
+            <p>&copy; 2026 InterviewBit Software Services Pvt. Ltd. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Sticky Bottom Footer -->
+    <div class="sticky-footer">
+        <span>Need help? Talk to us at 08047939623 or</span>
+        <a href="#">Request a Call ↗</a>
+    </div>
+
+</body>
+</html>

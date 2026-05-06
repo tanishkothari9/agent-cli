@@ -1,0 +1,19 @@
+{
+  "name": "website-cloner-agent",
+  "version": "1.0.0",
+  "description": "A conversational CLI agent that clones websites using AI reasoning loops",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "openai": "^4.98.0",
+    "axios": "^1.7.0",
+    "dotenv": "^16.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
